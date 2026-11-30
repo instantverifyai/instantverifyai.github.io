@@ -208,6 +208,11 @@
   .pgrid{grid-template-columns:1.2fr 1fr 1fr;max-width:1040px;}
   @media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr;}.pgrid .pcard:first-child{grid-row:auto;grid-column:1 / -1;}}
   @media(max-width:560px){.pgrid{grid-template-columns:1fr;}}
+  .pgrid .pcard-wide{grid-column:2 / -1;}
+  .pcard .pcols{columns:2;column-gap:28px;margin-top:6px;}
+  .pcard .pcols li{break-inside:avoid;}
+  @media(max-width:900px){.pgrid .pcard-wide{grid-column:1 / -1;}}
+  @media(max-width:560px){.pcard .pcols{columns:1;}}
   .pcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:20px 22px;}
   .pcard .pk{font-family:"Syne",sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
   .pcard .pk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none;}
@@ -704,9 +709,31 @@
           <div class="pk">GEHA</div>
           <ul><li>GEHA dental plans</li></ul>
         </div>
-        <div class="pcard">
+        <div class="pcard pcard-wide">
           <div class="pk">Availity</div>
-          <ul><li>Availity Essentials, the multi-payer provider portal</li></ul>
+          <ul><li>Availity Essentials, the multi-payer provider portal. Dental plans it covers:</li></ul>
+          <ul class="pcols">
+            <li>Ameritas, including First Ameritas of New York</li>
+            <li>Anthem Blue Cross and Blue Shield dental plans</li>
+            <li>Asuris Northwest Health</li>
+            <li>Blue Cross Blue Shield of Michigan</li>
+            <li>BridgeSpan Health</li>
+            <li>CareFirst BlueCross BlueShield</li>
+            <li>Dental Benefit Providers</li>
+            <li>Healthplex</li>
+            <li>Humana Dental</li>
+            <li>MetLife Dental Family</li>
+            <li>National Pacific Dental, Nevada Pacific Dental and Pacific Union Dental</li>
+            <li>Premera</li>
+            <li>Principal</li>
+            <li>Regence BlueCross BlueShield</li>
+            <li>Reliance Standard</li>
+            <li>UniCare Dental</li>
+            <li>UnitedHealthcare Dental</li>
+            <li>UPMC Dental Advantage</li>
+            <li>Wellpoint Dental</li>
+          </ul>
+          <ul><li class="pnote">Some of these plans require the office's Availity Essentials Plus subscription.</li></ul>
         </div>
       </div>
       <div class="psoon"><span>Coming soon:</span><span class="chip">Aetna</span><span class="chip">Principal</span><span class="chip">More state Delta Dental plans</span></div>
