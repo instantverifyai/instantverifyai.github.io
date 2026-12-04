@@ -213,6 +213,9 @@
   .pcard .pcols li{break-inside:avoid;}
   @media(max-width:900px){.pgrid .pcard-wide{grid-column:1 / -1;}}
   @media(max-width:560px){.pcard .pcols{columns:1;}}
+  /* 12-04: 11 cards. Delta spans six rows; ClaimConnect sits wide under the pairs */
+  .pgrid .pcard:first-child{grid-row:1 / span 6;}
+  @media(max-width:900px){.pgrid .pcard:first-child{grid-row:auto;}}
   .pcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:20px 22px;}
   .pcard .pk{font-family:"Syne",sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
   .pcard .pk::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none;}
@@ -682,6 +685,8 @@
           <ul>
             <li>Delta Dental plans, including FEP</li>
             <li>Delta Dental national lookups</li>
+            <li>Delta Dental of Illinois, Illinois's own Delta portal (same system as Delta Dental of Colorado)</li>
+            <li>Delta Dental coversme, Delta Dental's coversme provider portal (same system as Delta Dental of Washington)</li>
             <li class="pnote">Tell us your state and we'll have it running for your office.</li>
           </ul>
         </div>
@@ -708,6 +713,18 @@
         <div class="pcard">
           <div class="pk">GEHA</div>
           <ul><li>GEHA dental plans</li></ul>
+        </div>
+        <div class="pcard">
+          <div class="pk">Principal</div>
+          <ul><li>Principal's dental provider portal: coinsurance by service for in- and out-of-network, frequency limits, and next-eligible dates</li></ul>
+        </div>
+        <div class="pcard">
+          <div class="pk">Aetna Dental</div>
+          <ul><li>Aetna Dental, read through ClaimConnect, the clearinghouse Aetna Dental uses for eligibility</li></ul>
+        </div>
+        <div class="pcard pcard-wide">
+          <div class="pk">ClaimConnect</div>
+          <ul><li>ClaimConnect (DentalXChange), a dental clearinghouse; we read Aetna Dental through it today</li></ul>
         </div>
         <div class="pcard pcard-wide">
           <div class="pk">Availity</div>
@@ -736,9 +753,9 @@
           <ul><li class="pnote">Some of these plans require the office's Availity Essentials Plus subscription.</li></ul>
         </div>
       </div>
-      <div class="psoon"><span>Coming soon:</span><span class="chip">Aetna</span><span class="chip">Principal</span><span class="chip">More state Delta Dental plans</span></div>
+      <div class="psoon"><span>Coming soon:</span><span class="chip">More state Delta Dental plans</span></div>
       <p class="pask">Don't see your carrier? <a href="#signup" data-cta="portals_tell_us">Tell us which portals your office uses</a> and we'll prioritize them.</p>
-      <p class="ptm">Delta Dental, MetLife, United Concordia, Cigna, Guardian, UnitedHealthcare, GEHA, Availity, Aetna, and Principal are trademarks of their respective owners. InstantVerify AI is not affiliated with or endorsed by any insurance carrier.</p>
+      <p class="ptm">Delta Dental, MetLife, United Concordia, Cigna, Guardian, UnitedHealthcare, GEHA, Availity, Aetna, Principal, DentalXChange, and ClaimConnect are trademarks of their respective owners. InstantVerify AI is not affiliated with or endorsed by any insurance carrier.</p>
     </div>
   </div>
 </section>
