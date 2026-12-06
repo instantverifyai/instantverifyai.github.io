@@ -205,6 +205,7 @@
   @media(max-width:900px){.pgrid .pcard-wide{grid-column:1 / -1;}}
   @media(max-width:560px){.pcard .pcols{columns:1;}}
   /* 12-04: 11 cards. Delta spans six rows; ClaimConnect sits wide under the pairs */
+  /* 12-06: 12 cards. ClaimConnect now pairs with Sun Life / DentaQuest; Delta still spans six rows */
   .pgrid .pcard:first-child{grid-row:1 / span 6;}
   @media(max-width:900px){.pgrid .pcard:first-child{grid-row:auto;}}
   .pcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:20px 22px;}
@@ -713,9 +714,13 @@
           <div class="pk">Aetna Dental</div>
           <ul><li>Aetna Dental, read through ClaimConnect, the clearinghouse Aetna Dental uses for eligibility</li></ul>
         </div>
-        <div class="pcard pcard-wide">
+        <div class="pcard">
           <div class="pk">ClaimConnect</div>
           <ul><li>ClaimConnect (DentalXChange), a dental clearinghouse; we read Aetna Dental through it today</li></ul>
+        </div>
+        <div class="pcard">
+          <div class="pk">Sun Life / DentaQuest</div>
+          <ul><li>Sun Life dental plans, read through DentaQuest's provider portal: deductibles and maximums, with coverage by procedure</li></ul>
         </div>
         <div class="pcard pcard-wide">
           <div class="pk">Availity</div>
@@ -746,7 +751,7 @@
       </div>
       <div class="psoon"><span>Coming soon:</span><span class="chip">More state Delta Dental plans</span></div>
       <p class="pask">Don't see your carrier? <a href="#signup" data-cta="portals_tell_us">Tell us which portals your office uses</a> and we'll prioritize them.</p>
-      <p class="ptm">Delta Dental, MetLife, United Concordia, Cigna, Guardian, UnitedHealthcare, GEHA, Availity, Aetna, Principal, DentalXChange, and ClaimConnect are trademarks of their respective owners. InstantVerify AI is not affiliated with or endorsed by any insurance carrier.</p>
+      <p class="ptm">Delta Dental, MetLife, United Concordia, Cigna, Guardian, UnitedHealthcare, GEHA, Availity, Aetna, Principal, DentalXChange, ClaimConnect, DentaQuest, and Sun Life are trademarks of their respective owners. InstantVerify AI is not affiliated with or endorsed by any insurance carrier.</p>
     </div>
   </div>
 </section>
