@@ -467,6 +467,23 @@
   .tm{font-size:.82rem;color:var(--gray);margin-top:22px;max-width:760px;}
   @media(max-width:640px){.why-hero{padding:104px 0 56px;}.chapter{padding:56px 0;}.chapter p{font-size:1.08rem;}.why-proof .links .btn{width:100%;}}
 </style>
+<style>
+/* Phones turned sideways (2026-12-10): a short screen gets the phone top bar and a smaller hero, whatever its width. */
+@media (max-height:500px) and (orientation:landscape){
+  nav.topnav{height:54px !important;padding:0 16px !important;}
+  .nav-link,.nav-demo{display:none !important;}
+  .nav-logo{white-space:nowrap !important;font-size:1rem !important;}
+  .nav-right{gap:10px !important;}
+  .nav-phone span{display:none !important;}
+  .nav-phone{width:38px;height:38px;justify-content:center;border:1px solid rgba(255,255,255,.25);border-radius:8px;}
+  .cta-long{display:none !important;}.cta-short{display:inline !important;}
+  .nav-cta{font-size:.9rem !important;padding:8px 14px !important;}
+  .hero{padding:78px 0 40px !important;}
+  .hero h1,h1{font-size:2.2rem !important;}
+  .hero-sub{font-size:1.05rem !important;margin-bottom:22px !important;}
+  #why,#start,#about,#signup,#video,#report,#testimonials,#portals,#lookup{scroll-margin-top:64px;}
+}
+</style>
 </head>
 <body>
 <div class="preview-bar">PREVIEW — not the live site.</div>
@@ -587,7 +604,7 @@
   </nav>
   <div class="footer-copy">© 2026 Instant Verify AI Inc. · Colorado Springs, CO · Verification runs on your practice's own computers.<br>All product, company, and carrier names are trademarks of their respective owners. Their use does not imply affiliation or endorsement.</div>
 </footer>
-<script src="https://api.instantverifyai.com/widget.js" data-bottom="52" defer></script>
+<script src="https://api.instantverifyai.com/widget-next.js" data-bottom="52" defer></script>
 <script>
   document.querySelectorAll('.yt').forEach(btn => btn.addEventListener('click', () => {
     const id = btn.dataset.yt;
