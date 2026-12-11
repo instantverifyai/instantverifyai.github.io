@@ -4,6 +4,10 @@
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.hostname === "www.instantverifyai.com") {
+      url.hostname = "instantverifyai.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/signup") {
       return env.AGENT.fetch(new Request("https://api.instantverifyai.com/signup", req));
     }
