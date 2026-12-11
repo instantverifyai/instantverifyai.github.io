@@ -586,15 +586,15 @@
     msg.textContent = 'Sending…';
     try {
       let token = '';
-      try { const t = await fetch('https://instantverify-ai.ghost.io/members/api/integrity-token/', { cache: 'no-store' }); if (t.ok) token = await t.text(); } catch (e) {}
-      const r = await fetch('https://instantverify-ai.ghost.io/members/api/send-magic-link/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      try { const t = await fetch('https://blog.instantverifyai.com/members/api/integrity-token/', { cache: 'no-store' }); if (t.ok) token = await t.text(); } catch (e) {}
+      const r = await fetch('https://blog.instantverifyai.com/members/api/send-magic-link/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email, emailType: 'signup', labels: ['website-blog'], integrityToken: token }) });
       if (!r.ok) throw new Error(r.status);
       msg.textContent = 'Almost done: check your inbox for a confirmation link.';
       form.reset();
       if (typeof gtag === 'function') gtag('event', 'newsletter_signup', { method: 'website_blog' });
     } catch (e) {
-      msg.innerHTML = 'Something went wrong. You can also <a href="https://instantverify-ai.ghost.io/#/portal/signup" style="color:#fff">subscribe here</a>.';
+      msg.innerHTML = 'Something went wrong. You can also <a href="https://blog.instantverifyai.com/#/portal/signup" style="color:#fff">subscribe here</a>.';
     }
     return false;
   }

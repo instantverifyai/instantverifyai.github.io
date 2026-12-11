@@ -14,7 +14,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import site_frame as sf  # frame pieces from why-us/index.html
 
-GHOST = "https://instantverify-ai.ghost.io"
+GHOST = "https://blog.instantverifyai.com"
 KEY = "46a61d494a232d0fdde6749320"   # Ghost Content API key: public by design (read-only, published posts only)
 SITE = "https://instantverifyai.com"
 
