@@ -865,34 +865,34 @@
       <p class="lead" style="margin:0 auto;">Tell us about your practice and we'll call you within 24 hours to get you set up.</p>
     </div>
     <div class="form-card">
-      <div id="form-wrap">
+      <form id="form-wrap" method="post" action="/signup" onsubmit="event.preventDefault();submitForm();">
         <div class="form-title">Claim a charter spot</div>
         <div class="form-sub">No commitment. A real person calls you, confirms fit, and sets it up with you. Prefer to talk now? Call Dr. J at <a href="tel:+13852440314" data-cta="form_call" style="color:var(--teal);font-weight:700;white-space:nowrap">(385) 244-0314</a>, or <a href="https://calendly.com/drbrianj" target="_blank" rel="noopener" data-cta="form_calendar" style="color:var(--teal);font-weight:700">jump on Dr. J’s calendar</a>.</div>
-        <div class="fg"><label>Practice name</label><input type="text" id="practice" placeholder="Smile Dental Group"></div>
+        <div class="fg"><label>Practice name</label><input type="text" id="practice" name="practice" placeholder="Smile Dental Group"></div>
         <div class="fg"><label>Is your practice part of a DSO?</label>
-          <select id="dso_yn" onchange="document.getElementById('dso-fields').style.display=this.value==='Yes'?'grid':'none'"><option value="No" selected>No — independent practice</option><option value="Yes">Yes — part of a DSO</option></select>
+          <select id="dso_yn" name="dso_yn" onchange="document.getElementById('dso-fields').style.display=this.value==='Yes'?'grid':'none'"><option value="No" selected>No — independent practice</option><option value="Yes">Yes — part of a DSO</option></select>
         </div>
         <div class="frow" id="dso-fields" style="display:none">
-          <div class="fg"><label>DSO name</label><input type="text" id="dso_name" placeholder="Bright Smiles Partners"></div>
-          <div class="fg"><label>Number of locations</label><input type="number" id="dso_locations" min="1" placeholder="12"></div>
+          <div class="fg"><label>DSO name</label><input type="text" id="dso_name" name="dso_name" placeholder="Bright Smiles Partners"></div>
+          <div class="fg"><label>Number of locations</label><input type="number" id="dso_locations" name="dso_locations" min="1" placeholder="12"></div>
         </div>
         <div class="frow">
-          <div class="fg"><label>First name</label><input type="text" id="fname" placeholder="Darren"></div>
-          <div class="fg"><label>Last name</label><input type="text" id="lname" placeholder="Kaberna"></div>
+          <div class="fg"><label>First name</label><input type="text" id="fname" name="fname" placeholder="Darren"></div>
+          <div class="fg"><label>Last name</label><input type="text" id="lname" name="lname" placeholder="Kaberna"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" id="email" placeholder="doctor@yourpractice.com"></div>
-        <div class="fg"><label>Phone</label><input type="tel" id="phone" placeholder="(719) 555-0100"></div>
+        <div class="fg"><label>Email</label><input type="email" id="email" name="email" placeholder="doctor@yourpractice.com"></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="phone" name="phone" placeholder="(719) 555-0100"></div>
         <div class="fg"><label>Practice software</label>
-          <input type="text" id="pms" placeholder="The software you schedule in">
+          <input type="text" id="pms" name="pms" placeholder="The software you schedule in">
         </div>
         <div class="fg"><label>Number of operatories</label>
-          <select id="ops"><option value="" disabled selected>Select range</option><option>1–3</option><option>4–6</option><option>7–10</option><option>11+</option></select>
+          <select id="ops" name="ops"><option value="" disabled selected>Select range</option><option>1–3</option><option>4–6</option><option>7–10</option><option>11+</option></select>
         </div>
-        <div class="fg"><label>Who referred you? (optional)</label><input type="text" id="referral" placeholder="A colleague, a study club, a vendor…"></div>
-        <div class="fg"><label>Anything else? (optional)</label><textarea id="notes" rows="2" placeholder="Current verification process, biggest pain point, etc."></textarea></div>
-        <button class="form-submit" onclick="submitForm()">Reserve my charter spot →</button>
+        <div class="fg"><label>Who referred you? (optional)</label><input type="text" id="referral" name="referral" placeholder="A colleague, a study club, a vendor…"></div>
+        <div class="fg"><label>Anything else? (optional)</label><textarea id="notes" name="notes" rows="2" placeholder="Current verification process, biggest pain point, etc."></textarea></div>
+        <button class="form-submit" type="submit">Reserve my charter spot →</button>
         <div class="form-note">No commitment required. We'll talk through your practice before any setup.</div>
-      </div>
+      </form>
       <div class="success-msg" id="success">
         <div class="ico">✅</div>
         <h3>Got it, thank you!</h3>
@@ -977,8 +977,8 @@
     if (typeof gtag === 'function') gtag('event', 'video_start', { video_title: btn.dataset.title || ('testimonial ' + id), video_provider: 'youtube' });
   }, { once: true }));
 
-  /* ---- Lead capture (posts to Google Apps Script) ---- */
-  const SERVER_URL = "https://api.instantverifyai.com/signup";
+  /* ---- Lead capture (posts to /signup on this site; the Worker records it) ---- */
+  const SERVER_URL = "/signup"; // same site: the Worker answers instantverifyai.com/signup
   const STRIPE_CHECKOUT = "https://buy.stripe.com/test_8x2bJ14VZeTo8f54ex4Ja00"; // TEST MODE on /preview/ — swap for the live payment link at publish
   async function submitForm() {
     alert('Preview only — the signup form is disabled on this page.'); return;
@@ -999,7 +999,7 @@
     const original = btn.textContent;
     btn.textContent = 'Submitting...'; btn.disabled = true;
     try {
-      const resp = await fetch(SERVER_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+      const resp = await fetch(SERVER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
       if (!resp.ok) throw new Error('signup ' + resp.status);
       document.getElementById('form-wrap').style.display = 'none';
       document.getElementById('success').classList.add('show');
