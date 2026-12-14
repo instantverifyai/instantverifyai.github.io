@@ -14,6 +14,19 @@ export default {
       return Response.redirect(url.toString(), safe ? 301 : 308);
     }
     if (url.pathname === "/signup") {
+      const type = req.headers.get("Content-Type") || "";
+      if (req.method === "POST" && type.includes("application/x-www-form-urlencoded")) {
+        // Plain HTML form post (no JavaScript): pass it on as JSON, then send the visitor back to the thank-you view.
+        const data = Object.fromEntries(new URLSearchParams(await req.text()));
+        const fwd = new Request("https://api.instantverifyai.com/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Origin": "https://instantverifyai.com" },
+          body: JSON.stringify(data),
+        });
+        const r = await env.AGENT.fetch(fwd);
+        const back = new URL("/", url); back.searchParams.set("signup", r.ok ? "thanks" : "error"); back.hash = "signup";
+        return Response.redirect(back.toString(), 303);
+      }
       return env.AGENT.fetch(new Request("https://api.instantverifyai.com/signup", req));
     }
     return env.ASSETS.fetch(req);
