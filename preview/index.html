@@ -547,6 +547,7 @@
   #why,#start,#about,#signup,#video,#report,#testimonials,#portals,#lookup{scroll-margin-top:64px;}
 }
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="preview-bar">PREVIEW — not the live site. Signup form is disabled here.</div>
@@ -968,6 +969,10 @@
         </div>
         <div class="fg"><label>Who referred you? (optional)</label><input type="text" id="referral" name="referral" placeholder="A colleague, a study club, a vendor…"></div>
         <div class="fg"><label>Anything else? (optional)</label><textarea id="notes" name="notes" rows="2" placeholder="Current verification process, biggest pain point, etc."></textarea></div>
+        <!-- Bot check (Cloudflare Turnstile): invisible for almost everyone; shows a checkbox only if Cloudflare is unsure -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHE4dXVDxqFQmwON" data-appearance="interaction-only" data-size="flexible" style="margin-top:8px;"></div>
+        <!-- Trap field: hidden from people, bots fill it in and get dropped -->
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label>Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="form-submit">Reserve my charter spot →</button>
         <div class="form-note">No commitment required. We'll talk through your practice before any setup.</div>
       </form>
@@ -1069,7 +1074,8 @@
                    referral: document.getElementById('referral')?.value?.trim() || "",
                    dso: document.getElementById('dso_yn').value,
                    dso_name: document.getElementById('dso_name').value.trim(),
-                   dso_locations: document.getElementById('dso_locations').value.trim() };
+                   dso_locations: document.getElementById('dso_locations').value.trim(),
+                   website: document.getElementById('website')?.value || "" };
     let valid = true;
     fields.forEach(id => {
       const el = document.getElementById(id);
@@ -1080,6 +1086,15 @@
     const btn = document.querySelector('.form-submit');
     const original = btn.textContent;
     btn.textContent = 'Submitting...'; btn.disabled = true;
+    // Wait (up to 8 s) for the bot check to finish before sending.
+    const tokenField = () => document.querySelector('#form-wrap [name="cf-turnstile-response"]');
+    for (let i = 0; i < 16 && !(tokenField()?.value); i++) await new Promise(r => setTimeout(r, 500));
+    data['cf-turnstile-response'] = tokenField()?.value || "";
+    if (!data['cf-turnstile-response']) {
+      btn.textContent = original; btn.disabled = false;
+      alert('One moment: a quick security check is still finishing. Please press the button again (if a checkbox appeared above the button, tick it first).');
+      return;
+    }
     try {
       const resp = await fetch(SERVER_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
       if (!resp.ok) throw new Error('signup ' + resp.status);
@@ -1090,6 +1105,7 @@
       document.getElementById('signup').scrollIntoView({ behavior:'smooth' });
     } catch (err) {
       console.error('Lead submission error:', err);
+      if (window.turnstile) try { turnstile.reset(); } catch (_) {}
       btn.textContent = original; btn.disabled = false;
       alert('Something went wrong — please try again or email Support@InstantVerifyAI.com directly.');
     }
